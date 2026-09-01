@@ -1,5 +1,7 @@
 # SONAR: A Synthetic AI-Audio Detection Framework and Benchmark
-An official implementation of "SONAR: A Synthetic AI-Audio Detection Framework and Benchmark"
+An unofficial implementation of "SONAR: A Synthetic AI-Audio Detection Framework and Benchmark"
+
+This adaptation is focused on the effects of varying noise levels on the performance of foundation model synthetic audio detection.
 
 ## Enviroment
 
@@ -43,27 +45,19 @@ data
 
 
 
-## Usage examples
+## Usage
 
-To train traditional models, please run ``main_tm.py``
+For this specific use case we will only utilize the foundational models, therefore we will ignore ``main_tm.py``
 
-Arguments
+To fine-tune and evaluate foundation models, please run ``main_fm.py``. The following are essential arguments necessary to do so (not a comprehensive list):
 
-- ``--config``: config files for different models.
+- ``--eval`` When this flag is given, evaluates given model and exits
+- ``--dataset DATASET`` Dataset to use for training and evaluation. Options: Wavefake, LibriSeVoc, In-the-wild, SONAR
+- ``--model MODEL`` Model to use for training and evaluation. Options: wave2vec2, wave2vec2bert, hubert, whisper-small, whisper-large
+- ``--epochs INT`` Number of epochs for training
+- ``--eval_ckpt PATH_TO_CKPT`` When given will reload checkpoint (model and weights - required for evaluation)
 
-- Train AASIST on wavefake
-
-  ```
-  python main_tm.py --config ./config/AASIST.conf 
-  ```
-
-- Evaluation (modify the ``model_path`` in corresponding config files.)
-
-  ```
-  python main_tm.py --config ./config/AASIST.conf --eval
-  ```
-
-To fine-tune foundation models, please run ``main_fm.py``
+Examples:
 
 - Fine-tune Wave2Vec2BERT
 
@@ -71,7 +65,17 @@ To fine-tune foundation models, please run ``main_fm.py``
   python main_fm.py --model wave2vec2bert
   ```
 
-  
+- Evaluate whisper-small
+
+  ```
+  python main_fm.py --eval --model whisper-small --eval_ckpt path/to/whisper_small_weights.pth
+  ```
+
+- Evaluate Hubert on In-the-wild dataset
+
+  ```
+  python main_fm.py --eval --dataset In-the-wild --model hubert --eval_ckpt path/to/hubert_weights.pth
+  ```  
 
 ## Acknowledgements
 
@@ -79,3 +83,4 @@ This repository is built on top of the following open source projects.
 
 - [AASIST](https://github.com/clovaai/aasist)
 - [wavefake](https://github.com/RUB-SysSec/WaveFake/tree/main)
+- [SONAR](https://github.com/Jessegator/SONAR)
